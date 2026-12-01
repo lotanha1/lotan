@@ -3,7 +3,7 @@ from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 import json, random, threading, os
 from engine import generate, analyze, build_network
-from engineering import benchmark
+from engineering import benchmark, physical_lab, classroom_whatif
 ROOT=Path(__file__).resolve().parent
 lock=threading.Lock(); rng=random.Random(42); step=0; graph=build_network()
 class Handler(BaseHTTPRequestHandler):
@@ -24,6 +24,10 @@ class Handler(BaseHTTPRequestHandler):
         elif path=='/api/lab':
             mode=parse_qs(u.query).get('mode',['normal'])[0]
             try: body=json.dumps(benchmark(mode)).encode()
+            except ValueError: self.send_error(400); return
+        elif path in ('/api/physics','/api/whatif'):
+            mode=parse_qs(u.query).get('mode',['normal' if path=='/api/physics' else 'standard'])[0]
+            try: body=json.dumps(physical_lab(mode) if path=='/api/physics' else classroom_whatif(mode)).encode()
             except ValueError: self.send_error(400); return
         elif path=='/health': body=b'OK'; kind='text/plain'
         elif path in ('/','/index.html'): body=(ROOT/'index.html').read_bytes(); kind='text/html; charset=utf-8'

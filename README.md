@@ -1,2 +1,2 @@
-# AquaShield V0.7
-העלו את index.html, server.py, engineering.py, engine.py, requirements.txt ו-README.md לשורש המאגר. ב-Render: Build Command = pip install -r requirements.txt; Start Command = python server.py. אין צורך בהתקנת Python מקומית. לאחר הפרסום בדקו /health ואת דף הבית. המפה מציגה רחובות אמיתיים בלבד, שכבת המים מופשטת והמעבדה הסטטיסטית עצמאית ומנורמלת. אין חיבור או שליטה בתשתיות אמיתיות. תוצאות הניסוי אינן ראיה לתקיפה או הסתברות מכוילת לסיכון.
+# AquaShield V0.8
+Upload the six files at repository root. Render: pip install -r requirements.txt; python server.py. Health: /health. The city map is a public background, independent from the synthetic network and educational lab. No real infrastructure data or control. Recommendations are rule-based; not AI or failure probabilities.
