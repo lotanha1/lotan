@@ -49,7 +49,7 @@ class Handler(BaseHTTPRequestHandler):
             records=list(range(12)) + ([3,4,5] if mode=='duplicate' else [])
             count=len(records)-len(set(records))
             body=json.dumps({'total':len(records),'duplicates':count,'explanation':'נדרש אימות מקור הרשומות.' if count else 'לא נמצאו מזהים כפולים.'}).encode()
-        elif path=='/api/version': body=b'{"version":"1.3"}' 
+        elif path=='/api/version': body=b'{"version":"1.4"}' 
         elif path=='/health': body=b'OK'; kind='text/plain'
         elif path in ('/','/index.html'): body=(ROOT/'index.html').read_bytes(); kind='text/html; charset=utf-8'
         else: self.send_error(404); return
