@@ -5,6 +5,7 @@ import json, random, threading, os
 from engine import generate, analyze, build_network
 from engineering import benchmark, physical_lab, classroom_whatif, resilience_lab
 from intelligence import assessment, comparison
+from final_demo import audit, explain
 ROOT=Path(__file__).resolve().parent
 lock=threading.Lock(); rng=random.Random(42); step=0; graph=build_network()
 class Handler(BaseHTTPRequestHandler):
@@ -38,7 +39,11 @@ class Handler(BaseHTTPRequestHandler):
             try: body=json.dumps(assessment(parse_qs(u.query).get('mode',['normal'])[0])).encode()
             except ValueError: self.send_error(400); return
         elif path=='/api/comparison': body=json.dumps(comparison()).encode()
-        elif path=='/api/version': body=b'{"version":"1.0"}'
+        elif path in ('/api/audit','/api/explain'):
+            q=parse_qs(u.query); mode=q.get('mode',['normal'])[0]
+            try: body=json.dumps(audit(mode) if path=='/api/audit' else explain(mode,q.get('topic',['summary'])[0])).encode()
+            except ValueError: self.send_error(400); return
+        elif path=='/api/version': body=b'{"version":"1.1"}' 
         elif path=='/health': body=b'OK'; kind='text/plain'
         elif path in ('/','/index.html'): body=(ROOT/'index.html').read_bytes(); kind='text/html; charset=utf-8'
         else: self.send_error(404); return
