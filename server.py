@@ -53,7 +53,7 @@ class Handler(BaseHTTPRequestHandler):
         elif path=='/api/scenario':
             try: body=json.dumps(simulate(parse_qs(u.query).get('mode',['availability'])[0])).encode()
             except ValueError: self.send_error(400); return
-        elif path=='/api/version': body=b'{"version":"1.5"}' 
+        elif path=='/api/version': body=b'{"version":"1.6"}' 
         elif path=='/health': body=b'OK'; kind='text/plain'
         elif path in ('/','/index.html'): body=(ROOT/'index.html').read_bytes(); kind='text/html; charset=utf-8'
         else: self.send_error(404); return
