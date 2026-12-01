@@ -6,6 +6,7 @@ from engine import generate, analyze, build_network
 from engineering import benchmark, physical_lab, classroom_whatif, resilience_lab
 from intelligence import assessment, comparison
 from final_demo import audit, explain
+from scenario import simulate
 ROOT=Path(__file__).resolve().parent
 lock=threading.Lock(); rng=random.Random(42); step=0; graph=build_network()
 class Handler(BaseHTTPRequestHandler):
@@ -49,7 +50,10 @@ class Handler(BaseHTTPRequestHandler):
             records=list(range(12)) + ([3,4,5] if mode=='duplicate' else [])
             count=len(records)-len(set(records))
             body=json.dumps({'total':len(records),'duplicates':count,'explanation':'נדרש אימות מקור הרשומות.' if count else 'לא נמצאו מזהים כפולים.'}).encode()
-        elif path=='/api/version': body=b'{"version":"1.4"}' 
+        elif path=='/api/scenario':
+            try: body=json.dumps(simulate(parse_qs(u.query).get('mode',['availability'])[0])).encode()
+            except ValueError: self.send_error(400); return
+        elif path=='/api/version': body=b'{"version":"1.5"}' 
         elif path=='/health': body=b'OK'; kind='text/plain'
         elif path in ('/','/index.html'): body=(ROOT/'index.html').read_bytes(); kind='text/html; charset=utf-8'
         else: self.send_error(404); return
