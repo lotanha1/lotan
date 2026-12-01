@@ -1,2 +1,2 @@
-# AquaShield V0.8
-Upload the six files at repository root. Render: pip install -r requirements.txt; python server.py. Health: /health. The city map is a public background, independent from the synthetic network and educational lab. No real infrastructure data or control. Recommendations are rule-based; not AI or failure probabilities.
+# AquaShield V0.9
+מרכז הדגמה בעברית. העלו את ששת הקבצים לשורש המאגר ב-GitHub. ב-Render: build `pip install -r requirements.txt`, start `python server.py`. לאחר הפרסום ודאו שמופיעים ממשק V0.9 ומנוע V0.9. מפת OpenStreetMap היא מפת רחובות בלבד, ללא מיפוי תשתיות. מעבדת החוסן עצמאית ומופשטת; אין תקיפות, שליטה או חיזוי השפעות ברשת אמיתית. הסתברויות האמינות הן הנחות לימודיות בלבד. מנוע המלצות מבוסס כללים. נדרשת גישה לאינטרנט למפה.

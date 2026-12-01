@@ -43,3 +43,19 @@ def classroom_whatif(mode='standard'):
     demand={'standard':90,'busy':115,'reserve':115}[mode]
     served=min(capacity,demand); gap=demand-served
     return dict(mode=mode,capacity=capacity,demand=demand,served=served,coverage=round(100*served/demand,2),impact=round(100*gap/demand,2),risk_label='דורש בחינה' if gap else 'אין פער במודל',recommendation='בחן חלופות שירות ואמת את הנחות המודל.' if gap else 'המשך ניטור ובדוק שהנחות המודל תקפות.', disclaimer='תרגיל קיבולת מופשט ביחידות יחסיות. לא תחזית תשתית או הסתברות כשל.')
+
+
+def resilience_lab(mode='normal'):
+    """Fictional isolated teaching bench; no locations, infrastructure or control commands."""
+    if mode not in ('normal','measurement','bench_fault'): raise ValueError('unknown mode')
+    signal=benchmark('review' if mode=='measurement' else 'normal')
+    # Illustrative independent classroom reliability assumptions, not fitted probabilities.
+    p=.08
+    reliability=1-p
+    redundant=1-p*p
+    rows=signal['rows']
+    return dict(mode=mode, signal=signal, bench_status='בדיקה נדרשת' if mode!='normal' else 'תקין',
+        affected=['תצוגת המדידה','בדיקת עקביות'] if mode=='measurement' else (['אביזר המעבדה','מדידת מצב מקומית'] if mode=='bench_fault' else []),
+        reliability=round(100*reliability,2), redundant=round(100*redundant,2),
+        risk=round(100*p,2), redundant_risk=round(100*p*p,2),
+        recommendation={'normal':'המשך ניטור וכיול תקופתי.','measurement':'אמת את המדידה מול מקור עצמאי; אל תסתמך על אות חשוד.','bench_fault':'עצור את הניסוי ובדוק את האביזר במעבדה לפני המשך.'}[mode])
